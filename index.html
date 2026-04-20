@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMEN — Mueblería de Diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1712;
+    --warm: #C8A97A;
+    --muted: #8A8278;
+    --light-border: rgba(26,23,18,0.12);
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--dark);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--dark);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.35s ease;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { transform: translate(-50%, -50%); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--light-border); }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    color: var(--dark);
+  }
+  .logo span { color: var(--warm); }
+
+  nav ul { list-style: none; display: flex; gap: 48px; }
+  nav ul a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--dark); }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    border: 1px solid var(--dark);
+    padding: 10px 24px;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--dark); color: var(--cream); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 90px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 60px;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--warm);
+    display: block;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+  }
+  h1 em { font-style: italic; color: var(--warm); }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 360px;
+    margin-bottom: 52px;
+  }
+
+  .hero-btns { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 16px 40px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--warm); }
+
+  .btn-ghost {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 18px; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--light-border);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #D4C4A8 0%, #B8A080 50%, #8C7458 100%);
+    z-index: 0;
+  }
+
+  .hero-img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px;
+    z-index: 1;
+  }
+
+  /* Decorative furniture SVG shapes */
+  .furniture-art {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    opacity: 0.15;
+  }
+
+  .hero-img-badge {
+    background: rgba(245,240,232,0.95);
+    padding: 20px 28px;
+    display: inline-flex;
+    flex-direction: column;
+    width: fit-content;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  .badge-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .badge-val { font-family: var(--serif); font-size: 1.6rem; font-weight: 300; margin-top: 4px; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--dark);
+    padding: 18px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+    gap: 0;
+  }
+  .marquee-item {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    padding: 0 40px;
+    opacity: 0.7;
+  }
+  .marquee-dot {
+    color: var(--warm);
+    padding: 0 8px;
+    opacity: 1;
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTIONS COMMON */
+  section { padding: 120px 60px; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before { content:''; width:40px; height:1px; background:var(--warm); }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  h2 em { font-style: italic; color: var(--warm); }
+
+  /* CATEGORIES */
+  .categories { background: var(--dark); }
+  .categories .section-tag { color: var(--warm); }
+  .categories .section-tag::before { background: var(--warm); }
+  .categories h2 { color: var(--cream); }
+
+  .cat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .cat-subtitle { font-size: 0.9rem; color: rgba(245,240,232,0.5); max-width: 280px; line-height: 1.7; }
+  .view-all-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.2s;
+  }
+  .view-all-link:hover { gap: 18px; }
+  .view-all-link::after { content: '→'; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 2px;
+  }
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .cat-card:first-child { grid-row: 1 / 3; }
+
+  .cat-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .cat-card:hover .cat-bg { transform: scale(1.04); }
+
+  .cat-bg-1 { background: linear-gradient(160deg, #4A3728 0%, #2C1F14 100%); }
+  .cat-bg-2 { background: linear-gradient(160deg, #3D4A3E 0%, #253028 100%); }
+  .cat-bg-3 { background: linear-gradient(160deg, #4A4035 0%, #2E2620 100%); }
+  .cat-bg-4 { background: linear-gradient(160deg, #3A3248 0%, #22192E 100%); }
+  .cat-bg-5 { background: linear-gradient(160deg, #4A3A28 0%, #2E2218 100%); }
+
+  .cat-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 32px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+    color: var(--cream);
+    z-index: 2;
+  }
+  .cat-info h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; }
+  .cat-info span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.6); }
+
+  /* FEATURED PRODUCTS */
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .product-card {
+    position: relative;
+    background: #EDE8DF;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .product-img {
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* SVG furniture illustrations */
+  .product-illustration { width: 60%; opacity: 0.8; transition: transform 0.5s ease; }
+  .product-card:hover .product-illustration { transform: scale(1.05) translateY(-8px); }
+
+  .product-tag-new {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: var(--warm);
+    color: var(--cream);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+  }
+
+  .product-info { padding: 28px; }
+  .product-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; margin-bottom: 6px; }
+  .product-mat { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 16px; }
+  .product-price-row { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; }
+  .product-btn {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--dark);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .product-btn:hover { color: var(--warm); border-color: var(--warm); }
+
+  /* ABOUT / CRAFTSMANSHIP */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 600px;
+  }
+
+  .about-img {
+    background: linear-gradient(135deg, #C8A97A 0%, #8C7458 100%);
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-content {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about-content p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 20px;
+    max-width: 440px;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 52px;
+  }
+  .feature-item { border-left: 2px solid var(--warm); padding-left: 20px; }
+  .feature-title { font-family: var(--serif); font-size: 1rem; margin-bottom: 6px; }
+  .feature-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #EDEAE2; }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
+  .test-card { background: var(--cream); padding: 44px; position: relative; }
+  .test-card::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--warm);
+    opacity: 0.3;
+    position: absolute;
+    top: 20px; left: 36px;
+    line-height: 1;
+  }
+  .test-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    padding-top: 24px;
+  }
+  .test-author { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .test-stars { color: var(--warm); font-size: 0.75rem; margin-bottom: 8px; letter-spacing: 4px; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--dark);
+    text-align: center;
+    padding: 100px 60px;
+  }
+  .newsletter .section-tag { justify-content: center; }
+  .newsletter .section-tag::before { display: none; }
+  .newsletter h2 { color: var(--cream); margin-bottom: 16px; }
+  .newsletter p { color: rgba(245,240,232,0.5); font-size: 0.9rem; margin-bottom: 48px; }
+  .newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1;
+    background: rgba(245,240,232,0.08);
+    border: 1px solid rgba(245,240,232,0.2);
+    border-right: none;
+    padding: 16px 24px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input::placeholder { color: rgba(245,240,232,0.35); }
+  .newsletter-form input:focus { border-color: var(--warm); }
+  .newsletter-form button {
+    background: var(--warm);
+    border: none;
+    padding: 16px 32px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    cursor: none;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: #B8935A; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding: 80px 60px 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand .logo { display: block; margin-bottom: 20px; }
+  .footer-brand p { font-size: 0.82rem; color: rgba(245,240,232,0.4); line-height: 1.8; max-width: 260px; }
+  .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); margin-bottom: 24px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a { font-size: 0.82rem; color: rgba(245,240,232,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--warm); }
+  .footer-bottom {
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(245,240,232,0.3); letter-spacing: 0.05em; }
+  .footer-socials { display: flex; gap: 24px; }
+  .footer-socials a { font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.35); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .footer-socials a:hover { color: var(--warm); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* NOISE TEXTURE OVERLAY */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vw; }
+    section { padding: 80px 24px; }
+    .cat-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .cat-card:first-child { grid-row: auto; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">FOR<span>M</span>EN</a>
+  <ul>
+    <li><a href="#colecciones">Colecciones</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#productos" class="nav-cta">Ver Catálogo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-tag">Diseño Contemporáneo</div>
+    <h1>Arte que <em>habita</em> tu espacio</h1>
+    <p class="hero-desc">Muebles de diseño que combinan funcionalidad, materiales nobles y estética atemporal. Cada pieza, una declaración.</p>
+    <div class="hero-btns">
+      <a href="#colecciones" class="btn-primary">Explorar Colecciones</a>
+      <a href="#nosotros" class="btn-ghost">Nuestra Historia</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">18+</div>
+        <div class="stat-label">Años de oficio</div>
+      </div>
+      <div>
+        <div class="stat-num">340</div>
+        <div class="stat-label">Diseños únicos</div>
+      </div>
+      <div>
+        <div class="stat-num">12k</div>
+        <div class="stat-label">Hogares transformados</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right noise">
+    <!-- Decorative SVG Chair -->
+    <svg class="furniture-art" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="80" y="60" width="240" height="160" rx="12" fill="white" opacity="0.6"/>
+      <rect x="60" y="220" width="20" height="120" rx="6" fill="white" opacity="0.5"/>
+      <rect x="320" y="220" width="20" height="120" rx="6" fill="white" opacity="0.5"/>
+      <rect x="60" y="200" width="280" height="30" rx="6" fill="white" opacity="0.7"/>
+      <rect x="100" y="340" width="200" height="16" rx="4" fill="white" opacity="0.3"/>
+      <line x1="200" y1="60" x2="200" y2="220" stroke="white" stroke-width="2" opacity="0.2"/>
+    </svg>
+    <div class="hero-img-placeholder">
+      <div class="hero-img-badge">
+        <div class="badge-label">Pieza del mes</div>
+        <div class="badge-val">Silla Arco</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Diseño Atemporal</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Madera Sólida</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Artesanía Mexicana</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Envío Nacional</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Garantía 5 años</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Diseño a Medida</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Materiales Premium</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Diseño Atemporal</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Madera Sólida</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Artesanía Mexicana</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Envío Nacional</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Garantía 5 años</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Diseño a Medida</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Materiales Premium</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories reveal" id="colecciones">
+  <div class="cat-header">
+    <div>
+      <div class="section-tag">Categorías</div>
+      <h2>Cada rincón,<br><em>una historia</em></h2>
+    </div>
+    <div>
+      <p class="cat-subtitle">Encuentra el mueble perfecto para cada espacio de tu hogar.</p>
+      <br>
+      <a href="#" class="view-all-link" style="color:var(--warm)">Ver todas las categorías</a>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-bg cat-bg-1"></div>
+      <div class="cat-info">
+        <span>Sala de estar</span>
+        <h3>Sofás & Sillones</h3>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-bg-2"></div>
+      <div class="cat-info">
+        <span>Comedor</span>
+        <h3>Mesas & Sillas</h3>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-bg-3"></div>
+      <div class="cat-info">
+        <span>Recámara</span>
+        <h3>Camas & Cabeceras</h3>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-bg-4"></div>
+      <div class="cat-info">
+        <span>Almacenamiento</span>
+        <h3>Libreros & Aparadores</h3>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-bg cat-bg-5"></div>
+      <div class="cat-info">
+        <span>Home office</span>
+        <h3>Escritorios & Estanterías</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productos" style="padding: 120px 60px; background: var(--cream);">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-tag">Productos Destacados</div>
+      <h2>Piezas que<br><em>definen espacios</em></h2>
+    </div>
+    <a href="#" class="btn-ghost">Ver colección completa</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        <span class="product-tag-new">Nuevo</span>
+        <!-- Armchair SVG -->
+        <svg class="product-illustration" viewBox="0 0 200 200" fill="none">
+          <rect x="30" y="80" width="140" height="80" rx="20" fill="#8C7458" opacity="0.9"/>
+          <rect x="10" y="110" width="30" height="60" rx="12" fill="#7A6348"/>
+          <rect x="160" y="110" width="30" height="60" rx="12" fill="#7A6348"/>
+          <rect x="20" y="160" width="20" height="30" rx="6" fill="#5C4838"/>
+          <rect x="160" y="160" width="20" height="30" rx="6" fill="#5C4838"/>
+          <rect x="20" y="90" width="160" height="30" rx="15" fill="#A08068"/>
+          <ellipse cx="100" cy="100" rx="60" ry="40" fill="#C8A47A" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Sillón Nua</div>
+        <div class="product-mat">Roble Natural · Lino Beige</div>
+        <div class="product-price-row">
+          <div class="product-price">$18,500</div>
+          <a href="#" class="product-btn">Agregar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <!-- Dining Table SVG -->
+        <svg class="product-illustration" viewBox="0 0 200 180" fill="none">
+          <rect x="20" y="60" width="160" height="18" rx="6" fill="#6B4F3A"/>
+          <rect x="45" y="78" width="12" height="80" rx="4" fill="#5C4030"/>
+          <rect x="143" y="78" width="12" height="80" rx="4" fill="#5C4030"/>
+          <rect x="30" y="40" width="140" height="24" rx="8" fill="#8C6B52"/>
+          <ellipse cx="100" cy="51" rx="70" ry="12" fill="#A0806A" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Mesa Origen</div>
+        <div class="product-mat">Nogal Macizo · 6 personas</div>
+        <div class="product-price-row">
+          <div class="product-price">$32,000</div>
+          <a href="#" class="product-btn">Agregar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-img">
+        <span class="product-tag-new">Popular</span>
+        <!-- Shelf SVG -->
+        <svg class="product-illustration" viewBox="0 0 200 220" fill="none">
+          <rect x="60" y="20" width="12" height="180" rx="4" fill="#6B4F3A"/>
+          <rect x="128" y="20" width="12" height="180" rx="4" fill="#6B4F3A"/>
+          <rect x="56" y="50" width="88" height="10" rx="3" fill="#8C6B52"/>
+          <rect x="56" y="100" width="88" height="10" rx="3" fill="#8C6B52"/>
+          <rect x="56" y="150" width="88" height="10" rx="3" fill="#8C6B52"/>
+          <rect x="68" y="60" width="16" height="38" rx="2" fill="#C8A97A" opacity="0.7"/>
+          <rect x="90" y="68" width="12" height="30" rx="2" fill="#A08068" opacity="0.7"/>
+          <rect x="108" y="62" width="20" height="36" rx="2" fill="#8C7058" opacity="0.7"/>
+          <rect x="68" y="112" width="64" height="36" rx="2" fill="#7A6348" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Librero Stoa</div>
+        <div class="product-mat">Fresno · Metal Lacado Negro</div>
+        <div class="product-price-row">
+          <div class="product-price">$12,800</div>
+          <a href="#" class="product-btn">Agregar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about reveal" id="nosotros">
+  <div class="about-img noise">
+    <svg viewBox="0 0 300 300" width="200" fill="none" style="opacity:0.2">
+      <circle cx="150" cy="150" r="120" stroke="white" stroke-width="1"/>
+      <circle cx="150" cy="150" r="80" stroke="white" stroke-width="1"/>
+      <line x1="150" y1="30" x2="150" y2="270" stroke="white" stroke-width="1"/>
+      <line x1="30" y1="150" x2="270" y2="150" stroke="white" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="about-content">
+    <div class="section-tag">Nuestra Historia</div>
+    <h2>Diseño con <em>raíces</em></h2>
+    <p>Desde 2006, en FORMEN combinamos la tradición artesanal mexicana con el diseño contemporáneo. Cada pieza nace de una conversación entre el material y el espacio que habitará.</p>
+    <p>Trabajamos exclusivamente con maderas certificadas y tapicerías de primera calidad, asegurando que cada mueble que llega a tu hogar sea una inversión duradera en belleza y funcionalidad.</p>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-title">Madera Certificada</div>
+        <div class="feature-desc">Tala responsable, cadena de custodia verificada.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-title">Fabricación Local</div>
+        <div class="feature-desc">Talleres propios en Jalisco y Ciudad de México.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-title">Garantía 5 Años</div>
+        <div class="feature-desc">Respaldamos la durabilidad de cada pieza.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-title">Diseño a Medida</div>
+        <div class="feature-desc">Adaptamos cualquier pieza a tu espacio.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal">
+  <div class="section-tag">Testimonios</div>
+  <h2>Lo que dicen<br><em>nuestros clientes</em></h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">La mesa Origen es el centro de nuestra vida familiar. La calidad del nogal es impresionante y el acabado impecable. Vale cada peso.</p>
+      <div class="test-author">Andrea M. — Ciudad de México</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">Pedí el librero Stoa con medidas personalizadas y el resultado superó mis expectativas. Comunicación excelente durante todo el proceso.</p>
+      <div class="test-author">Rodrigo V. — Guadalajara</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">Los sillones Nua transformaron completamente nuestra sala. Cómodos, elegantes y su servicio postventa es de primera clase.</p>
+      <div class="test-author">Sofía L. — Monterrey</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter reveal" id="contacto">
+  <div class="section-tag">Mantente al tanto</div>
+  <h2>Nuevas piezas,<br><em>cada temporada</em></h2>
+  <p>Recibe primero las nuevas colecciones, eventos y ofertas exclusivas.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="tu@correo.com">
+    <button>Suscribirse</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">FOR<span>M</span>EN</a>
+      <p>Mueblería de diseño contemporáneo. Piezas que habitan y transforman cada espacio del hogar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Colecciones</h4>
+      <ul>
+        <li><a href="#">Sala</a></li>
+        <li><a href="#">Comedor</a></li>
+        <li><a href="#">Recámara</a></li>
+        <li><a href="#">Home Office</a></li>
+        <li><a href="#">Exterior</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nosotros</h4>
+      <ul>
+        <li><a href="#">Historia</a></li>
+        <li><a href="#">Materiales</a></li>
+        <li><a href="#">Talleres</a></li>
+        <li><a href="#">Sustentabilidad</a></li>
+        <li><a href="#">Prensa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Servicio</h4>
+      <ul>
+        <li><a href="#">Pedidos a medida</a></li>
+        <li><a href="#">Envíos</a></li>
+        <li><a href="#">Garantía</a></li>
+        <li><a href="#">Tiendas</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FORMEN Mueblería. Todos los derechos reservados.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.style.transform = 'translate(-50%,-50%) scale(1.8)');
+    el.addEventListener('mouseleave', () => ring.style.transform = 'translate(-50%,-50%) scale(1)');
+  });
+
+  // Scroll nav
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
